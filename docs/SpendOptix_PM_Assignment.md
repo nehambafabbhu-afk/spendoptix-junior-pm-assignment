@@ -13,7 +13,7 @@
 | 4 | **Audience example is not linked to a listed row.** The 18M audience split is for tv9hindi.com, absent from the 16 rows. | Planner may apply audience data to the wrong property. | Link it to a canonical domain/app ID; otherwise show audience as unavailable. |
 | 5 | **Income split totals 101%.** 4% + 12% + 27% + 33% + 25% = 101%. | Could indicate rounding or a data-quality issue. | Preserve values and ask for source/methodology; do not silently normalise. |
 
-Other flags: possible identity relationships across bhaskar.com / Dainik Bhaskar, ndtv.com / ndtv.in / NDTV and Way2News variants; inconsistent language labels; no freshness timestamp; and no gender × age × state audience intersection. Female 38% and age 25–34 26% are marginal shares, not proof of the combined women 25–34 segment.
+Other flags: possible identity relationships across Bhaskar, NDTV and Way2News variants; no freshness timestamp; and no gender × age × state audience intersection. Row-level anomalies also include bhaskar.com labelled Marathi, Zee News Punjabi, whatsapp.com as Web Display, Roblox youth-app suitability, and sarkariresult.com aggregator inventory. Female 38% and age 25–34 26% are marginal shares, not proof of the combined women 25–34 segment.
 
 **Cleaning policy:** The cleaned CSV retains all 16 source rows and metrics. It adds normalized keys, *proposed* parent-brand labels, review flags and notes. Parent labels are hypotheses, not verified ownership. JioHotstar Mobile OTT and CTV remain separate; both Way2News rows remain separate pending app IDs, placements and format evidence. No reach, floor or language value was invented or corrected.
 
