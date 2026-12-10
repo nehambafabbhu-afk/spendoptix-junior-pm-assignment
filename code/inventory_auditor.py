@@ -18,38 +18,73 @@ EXPECTED = [
     "reach_m", "floor_cpm_inr", "language"
 ]
 
+
+def normalize_separators(value):
+    """Normalize comma/slash separators and whitespace for comparisons only."""
+    return " ".join(
+        str(value or "").strip().lower().replace(",", " ").replace("/", " ").split()
+    )
+
+
 def read_rows(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         missing = [c for c in EXPECTED if c not in (reader.fieldnames or [])]
         if missing:
             raise ValueError(f"Missing required columns: {missing}")
-        return list(reader)
+        rows = list(reader)
+        for line_number, row in enumerate(rows, start=2):
+            if None in row or any(row.get(c) is None for c in EXPECTED):
+                raise ValueError(f"Malformed CSV row at line {line_number}")
+        return rows
+
 
 def audit(rows):
     findings = []
+    identity_names = {
+        "bhaskar.com", "dainik bhaskar",
+        "ndtv.com", "ndtv.in", "ndtv",
+        "way2news", "way2news - short news app",
+        "facebook.com", "whatsapp.com",
+        "zee news", "dailyhunt.in",
+    }
+    language_names = {
+        "bhaskar.com", "zee news", "ndtv.com", "ndtv.in",
+        "way2news - short news app", "dailyhunt.in",
+    }
+
     for r in rows:
-        name = r["site_or_app"].strip().lower()
+        name = " ".join(r["site_or_app"].strip().lower().split())
         row_id = r["row"]
-        if name in {"bhaskar.com", "dainik bhaskar"}:
+        platform = normalize_separators(r["platform"])
+        environment = normalize_separators(r["environment"])
+        language = normalize_separators(r["language"])
+
+        if name in identity_names:
             findings.append((row_id, "publisher_identity_review",
-                "Possible Bhaskar relationship; domain/app identity not proven."))
-        if name in {"ndtv.com", "ndtv.in", "ndtv"}:
-            findings.append((row_id, "publisher_identity_review",
-                "Possible NDTV relationship; confirm app bundle/domain and seller."))
-        if name in {"way2news", "way2news - short news app"}:
-            findings.append((row_id, "publisher_identity_review",
-                "Possible same publisher; do not merge without app/domain identifiers."))
-        if r["platform"] == "Mobile OTT" and r["environment"] == "App/OTT":
+                "Verify publisher entity, domain/app identifier and authorised seller; possible relationships are not confirmed merges."))
+
+        mobile_ott = platform == "mobile ott" and environment == "app ott"
+        generic_meta_web = name in {"facebook.com", "whatsapp.com"}
+        market_or_deal_check = name == "netflix"
+        placement_ambiguous_app = name == "way2news"
+        youth_brand_suitability = name == "roblox"
+        if (mobile_ott or generic_meta_web or market_or_deal_check
+                or placement_ambiguous_app or youth_brand_suitability):
             findings.append((row_id, "classification_review",
-                "Validate whether this is OTT/app inventory and confirm video placement."))
-        if name in {"facebook.com", "whatsapp.com"}:
-            findings.append((row_id, "classification_review",
-                "Domain label alone may not identify the actual app/property or ad product."))
-        if r["language"].strip().lower() in {"english", "multilingual"} or "+hindi" in r["language"].lower():
+                "Verify inventory environment, placement, format, market/deal eligibility or brand-suitability context before activation."))
+
+        # Targeted language checks; do not flag every English-language row.
+        # The normalized representation also handles comma/slash variants
+        # such as 'Telugu, Tamil, + Hindi' and 'Telugu/Tamil/+Hindi'.
+        has_plus_language_notation = "+ hindi" in language
+        has_nonstandard_multilingual_label = language == "multilingual"
+        if name in language_names or has_plus_language_notation or has_nonstandard_multilingual_label:
             findings.append((row_id, "language_review",
-                "Normalize language taxonomy and confirm supported languages."))
+                "Confirm publisher language coverage and normalize the language taxonomy without changing the source label."))
+
     return findings
+
 
 def main():
     source = Path(sys.argv[1] if len(sys.argv) > 1 else "data/original_inventory.csv")
@@ -74,6 +109,7 @@ def main():
     with open(out / "audit_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     print(json.dumps(summary, indent=2))
+
 
 if __name__ == "__main__":
     main()
