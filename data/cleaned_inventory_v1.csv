@@ -1,0 +1,17 @@
+row,site_or_app,platform,environment,media_type,reach_m,floor_cpm_inr,language,normalized_property_key,proposed_parent_brand,identity_review,classification_review,reach_context_missing,seller_verification_status,language_review,notes
+1,JioHotstar,Mobile OTT,App/OTT,Video,330,218,Hindi/English,jiohotstar,JioHotstar,No,Yes,Yes,Pending,No,Keep separate from CTV row; confirm app bundle and placement
+2,JioHotstar,CTV,CTV,Video,130.4,260,Hindi/English,jiohotstar,JioHotstar,No,No,Yes,Pending,No,Keep separate from mobile OTT row; confirm CTV supply path
+3,facebook.com,Web,Web/mWeb,Display,315,80,English,facebook.com,Meta,Yes,Yes,Yes,Pending,No,Domain alone does not establish eligible Meta inventory or seller path
+4,whatsapp.com,Web,Web/mWeb,Display,45,150,English,whatsapp.com,Meta,Yes,Yes,Yes,Pending,No,Validate whether this is an actual web ad placement and available inventory
+5,Netflix,CTV,CTV,Video,30,650,Hindi/English,netflix,Netflix,No,Yes,Yes,Pending,No,India market eligibility and exact deal require confirmation
+6,bhaskar.com,Web,Web/mWeb,Display,31.5,60,Marathi,bhaskar.com,Dainik Bhaskar,Yes,No,Yes,Pending,Yes,Possible publisher relationship; verify domain ownership and language coverage
+7,Dainik Bhaskar,App,App,Display,22.5,60,Hindi,dainik-bhaskar,Dainik Bhaskar,Yes,No,Yes,Pending,No,Confirm app bundle ID and publisher entity
+8,Zee News,App,App,Display,9,60,Punjabi,zee-news,Zee News,Yes,No,Yes,Pending,Yes,Confirm app bundle ID and whether Punjabi is the actual inventory language
+9,ndtv.com,Web,Web/mWeb,Display,45,80,English,ndtv.com,NDTV,Yes,No,Yes,Pending,Yes,Possible relationship to ndtv.in and NDTV app; do not merge without evidence
+10,ndtv.in,Web,Web/mWeb,Display,18,60,English,ndtv.in,NDTV,Yes,No,Yes,Pending,Yes,Possible relationship to ndtv.com and NDTV app; language needs confirmation
+11,NDTV,App,App,Display,12.2,80,English/Hindi,ndtv-app,NDTV,Yes,No,Yes,Pending,No,Confirm app bundle ID and publisher entity
+12,Way2News,App,App,Display,13.5,60,Telugu,way2news,Way2News,Yes,Yes,Yes,Pending,No,Keep separate from short-news app video row pending app ID and placement
+13,Way2News - Short News App,Mobile OTT,App/OTT,Video,10,60,Telugu/Tamil/+Hindi,way2news-short-news-app,Way2News,Yes,Yes,Yes,Pending,Yes,Short-news app identity does not prove OTT video format; verify placement and app ID
+14,dailyhunt.in,Web,Web/mWeb,Display,13.5,60,Multilingual,dailyhunt.in,Dailyhunt,Yes,No,Yes,Pending,Yes,Specify supported languages and validate domain inventory
+15,Roblox,App,App,Display,7.2,60,English,roblox,Roblox,No,Yes,Yes,Pending,No,Confirm exact app inventory and ad format eligibility
+16,sarkariresult.com,Web,Web/mWeb,Display,27,60,Hindi,sarkariresult.com,Sarkari Result,No,No,Yes,Pending,No,Validate publisher identity, category and inventory source
