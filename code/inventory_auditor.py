@@ -22,7 +22,7 @@ EXPECTED = [
 def normalize_separators(value):
     """Normalize comma/slash separators and whitespace for comparisons only."""
     return " ".join(
-        str(value or "").strip().lower().replace(",", " ").replace("/", " ").split()
+        str(value or "").strip().lower().replace(",", " ").replace("/", " ").replace("+", " + ").split()
     )
 
 
