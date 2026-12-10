@@ -1,0 +1,11 @@
+issue_id,issue,example,impact,priority,recommended_handling
+1,No seller or supply-path evidence,All rows,High,1,"Add seller name and ID; verify ads.txt/app-ads.txt and sellers.json; capture deal and SupplyChain evidence"
+2,Ambiguous inventory classification,"JioHotstar Mobile OTT; Way2News Mobile OTT; Facebook/WhatsApp Web Display",High,2,"Confirm app/domain, environment, placement and actual ad format before classification"
+3,Reach lacks context,All rows,High,3,"Add geography, reporting period, unique-user definition, source, deduplication method and refresh date"
+4,Audience split is unlinked,"tv9hindi.com audience split; publisher is not among 16 rows",High,4,"Link audience data to an exact property/app ID and include source, date and methodology"
+5,Audience income total is 101%,Premium 4 + Upper-Middle 12 + Middle 27 + Lower-Middle 33 + Value 25,Medium,5,"Retain source values; check rounding or source methodology rather than forcing total to 100%"
+6,Publisher identity ambiguity,"bhaskar.com / Dainik Bhaskar; ndtv.com / ndtv.in / NDTV; Way2News variants",Medium,6,"Use canonical publisher IDs and app bundle IDs; keep separate records until relationships are confirmed"
+7,Language labels are inconsistent,"Telugu/Tamil/+Hindi; Multilingual; English/Hindi",Medium,7,"Use controlled language codes and define whether language describes app UI, content, or campaign targeting"
+8,No freshness timestamp,All rows,Medium,8,"Add last verified date, source and refresh SLA"
+9,Audience intersections absent,"Female 38%; age 25-34 26%",High,9,"Require joint gender-age-state audience data; marginal percentages cannot prove women 25-34 reach"
+10,No deal-level eligibility fields,All rows,High,10,"Add DV360 deal ID, market, format, device, geo, seller path and active status"
