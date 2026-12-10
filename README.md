@@ -23,3 +23,13 @@ Preserve original data, flag inconsistencies, document assumptions and avoid uns
 ## AI Disclosure
 
 ChatGPT was used for analytical assistance and writing review. Python was used for data-quality checks. Findings and assumptions were reviewed and documented.
+
+## Run the audit script
+
+From the repository root, with Python 3 installed:
+
+```bash
+python code/inventory_auditor.py data/original_inventory.csv
+```
+
+The script writes `data_quality_report.csv` and `audit_summary.json` in the same folder as the input CSV. These are generated outputs; the script does not verify seller authorisation or campaign eligibility.
