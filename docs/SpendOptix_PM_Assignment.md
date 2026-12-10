@@ -22,7 +22,7 @@ Other flags: possible identity relationships across bhaskar.com / Dainik Bhaskar
 | Row | Public evidence | What remains unverified / row risk |
 |---|---|---|
 | **1 — JioHotstar Mobile OTT** | JioHotstar's media kit describes direct and programmatic deals, names Google Display & Video 360 as a DSP partner, and lists Magnite, PubMatic and Google Ad Manager among SSP partners. | This supports platform-level capability, not this exact mobile-app deal. Seller account ID, app bundle, deal ID, 330M reach and ₹218 floor are unverified. Keep separate from CTV row 2. |
-| **13 — Way2News Short News App** | Way2News identifies its publisher as Way2Online Interactive India Private Limited. A third-party index reports a way2news.com/app-ads.txt file, but also flags seller-line inconsistencies. | App existence does not prove OTT video placement. App bundle, placement, format, authorised seller ID, 10M reach and ₹60 floor need confirmation. Treat the index as a lead, not publisher confirmation. |
+| **13 — Way2News Short News App** | The current Way2News website terms identify **Way2News Private Limited** as the operator, while the Apple App Store listing identifies **Way2Online Interactive India Private Limited** as the provider. A third-party index reports a way2news.com/app-ads.txt file, but also flags seller-line inconsistencies. | App existence does not prove OTT video placement. App bundle, placement, format, authorised seller ID, 10M reach and ₹60 floor need confirmation. Treat the index as a lead, not publisher confirmation. |
 | **5 — Netflix CTV** | Netflix has announced programmatic buying through DV360 and other DSPs in named ad-supported markets. Google's DV360 guidance lists Netflix CTV market availability. | India is not among the domestic markets listed in that guidance. The row omits market and deal details, so domestic Indian eligibility is not established; export buying may differ. The 30M reach and ₹650 floor are unverified. |
 
 **Verification boundary:** ads.txt/app-ads.txt and sellers.json help identify declared authorised sellers. They do not prove a particular deal is active in DV360, nor validate reach or CPM. For each row, request exact publisher/app ID, seller ID, deal ID, market, format and current forecast.
@@ -41,6 +41,7 @@ The console needs canonical publisher and app/domain IDs; controlled category/la
 
 - [JioHotstar advertising media kit](https://tma-live.s3.ap-south-1.amazonaws.com/media/jiohotstar-advertising/media-kit-JioHotstarDeck.pdf) and [advertising FAQ](https://ads.hotstar.com/frequently-asked-questions/)
 - [Way2News app-ads.txt third-party index](https://appsupplyindex.com/publisher/way2news-com)
+- [Way2News official terms](https://www.way2news.com/terms.html) and [Apple App Store listing](https://apps.apple.com/in/app/way2news-short-news-app/id1021537384) (publisher/provider names differ)
 - [Netflix programmatic availability announcement](https://about.netflix.com/en/news/netflix-expands-programmatic-availability-with-yahoo-dsp)
 - [Google DV360 Netflix CTV guidance](https://storage.googleapis.com/support-kms-prod/TC4imDtUxjIv1DhuEyXdFWsI1NyAZqwxR7Y6)
 - [IAB Tech Lab ads.txt / app-ads.txt](https://iabtechlab.com/ads-txt/)
